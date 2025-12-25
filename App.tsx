@@ -9,10 +9,19 @@ function App() {
           style={{
             // margin: 100,
             backgroundColor: 'red',
-            marginLeft: 100,
-            marginRight: 100,
-            marginTop: 10,
-            marginBottom: 10,
+            marginLeft: 32,
+            // paddingLeft: 10,
+            marginRight: 32,
+            // paddingRight: 10,
+            // marginTop: 10,
+            // marginBottom: 10,
+            marginVertical: 100,
+            // paddingTop: 10,
+            // paddingBottom: 10,
+            textAlign: 'right',
+            paddingVertical: 100,
+            // paddingHorizontal: 100,
+            padding: 10,
           }}
         >
           Hello World
