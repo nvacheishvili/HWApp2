@@ -1,5 +1,6 @@
 import { Text } from 'react-native';
+import style from './style';
 const MyText = () => {
-  return <Text>Hello World 2</Text>;
+  return <Text style={[style.text, style.fontStyles]}>Hello World</Text>;
 };
 export default MyText;
