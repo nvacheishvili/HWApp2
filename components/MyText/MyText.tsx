@@ -1,6 +1,25 @@
 import { Text } from 'react-native';
 import style from './style';
-const MyText = () => {
-  return <Text style={[style.text, style.fontStyles]}>Hello World</Text>;
+
+type MyTextProps = {
+  title?: string;
+  fontSize?: number;
+  styles?: object;
 };
+
+const MyText = ({ title = 'Hello World', fontSize, styles }: MyTextProps) => {
+  return (
+    <Text
+      style={[
+        style.text,
+        style.fontStyles,
+        { fontSize: fontSize },
+        styles ? styles : null,
+      ]}
+    >
+      {title}
+    </Text>
+  );
+};
+
 export default MyText;
