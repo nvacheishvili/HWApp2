@@ -1,11 +1,13 @@
-import { Text } from 'react-native';
+import MyText from './components/MyText/MyText';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 function App() {
   return (
     <SafeAreaProvider>
       <SafeAreaView>
-        <Text>Hello World</Text>
+        <MyText />
+        <MyText />
+        <MyText />
       </SafeAreaView>
     </SafeAreaProvider>
   );
