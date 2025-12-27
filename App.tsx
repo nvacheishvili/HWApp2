@@ -1,6 +1,6 @@
 import MyText from './components/MyText/MyText';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { View, Text } from 'react-native';
+import { View, Text, Alert } from 'react-native';
 import style from './style';
 function App() {
   return (
@@ -10,7 +10,14 @@ function App() {
           <Text style={style.headerTitle}>Home</Text>
         </View>
         <View>
-          <MyText title={'Nata'} fontSize={50} styles={{ color: 'green' }} />
+          <MyText
+            title={'Nata'}
+            fontSize={50}
+            styles={{ color: 'green' }}
+            onPress={() => {
+              Alert.alert('You clicked on Nata');
+            }}
+          />
           <MyText title={'My Content Goes Here'} />
           <MyText />
         </View>

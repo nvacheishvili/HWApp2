@@ -5,11 +5,18 @@ type MyTextProps = {
   title?: string;
   fontSize?: number;
   styles?: object;
+  onPress?: () => void;
 };
 
-const MyText = ({ title = 'Hello World', fontSize, styles }: MyTextProps) => {
+const MyText = ({
+  title = 'Hello World',
+  fontSize,
+  styles,
+  onPress = () => {},
+}: MyTextProps) => {
   return (
     <Text
+      onPress={onPress}
       style={[
         style.text,
         style.fontStyles,
