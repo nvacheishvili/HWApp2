@@ -1,33 +1,39 @@
 import { useState } from 'react';
-import { Alert, Image } from 'react-native';
+import { ScrollView, Image } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 function App() {
-  const [imageSource, setImageSource] = useState({
-    uri: 'https://aG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1089&q=80',
-  });
+  const [imageSource, setImageSource] = useState(
+    require('./assets/images/cake.png'),
+  );
   return (
     <SafeAreaProvider>
       <SafeAreaView>
-        <Image
-          source={require('./assets/images/cake.png')}
-          style={{ width: 300, height: 100, backgroundColor: 'red' }}
-          resizeMode={'contain'}
-        />
-        <Image
-          source={imageSource}
-          style={{
-            width: 300,
-            height: 100,
-            backgroundColor: 'green',
-            marginTop: 100,
-          }}
-          resizeMode={'contain'}
-          onError={() => {
-            Alert.alert('Your image was unavailable so we fetched a local one');
-            setImageSource(require('./assets/images/cake.png'));
-          }}
-        />
+        <ScrollView
+          contentContainerStyle={{ backgroundColor: 'green' }}
+          showsVerticalScrollIndicator={true}
+          // horizontal={true}
+          // showsHorizontalScrollIndicator={false}
+          onScrollBeginDrag={() => console.log('You have started to scroll')}
+          onScroll={() => console.log('You are scrolling')}
+          onScrollEndDrag={() => console.log('You have ended scrolling')}
+        >
+          <Image
+            source={imageSource}
+            style={{ width: 300, height: 300, backgroundColor: 'red' }}
+            resizeMode={'contain'}
+          />
+          <Image
+            source={imageSource}
+            style={{ width: 300, height: 300, backgroundColor: 'red' }}
+            resizeMode={'contain'}
+          />
+          <Image
+            source={imageSource}
+            style={{ width: 300, height: 300, backgroundColor: 'red' }}
+            resizeMode={'contain'}
+          />
+        </ScrollView>
       </SafeAreaView>
     </SafeAreaProvider>
   );
